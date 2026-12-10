@@ -1,11 +1,10 @@
-
 import asyncio
 import os
 
 from aiogram import Bot, Dispatcher
 from dotenv import load_dotenv
 
-from handlers import router
+from bot import router
 
 
 async def main():
@@ -14,19 +13,16 @@ async def main():
     token = os.getenv("BOT_TOKEN")
 
     if not token:
-        raise ValueError("Токен не знайдено!")
+        raise ValueError("Токен бота не знайдено!")
 
     bot = Bot(token=token)
     dp = Dispatcher()
 
     dp.include_router(router)
 
-    print("Бот успішно запущений!")
+    print("Бот запущений!")
 
-    try:
-        await dp.start_polling(bot)
-    finally:
-        await bot.session.close()
+    await dp.start_polling(bot)
 
 
 if __name__ == "__main__":
